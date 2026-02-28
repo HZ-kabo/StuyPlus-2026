@@ -95,12 +95,20 @@ public class RobotContainer {
     /***************/
 
     private void configureButtonBindings() {
+
+        //Feeder
         driver.getTopButton()
             .whileTrue(new FeederForward());
-        driver.getBottomButton()
-            .whileTrue(new IntakeSetIntake());
         driver.getLeftButton()
-            .whileTrue(new FeederIdle());
+            .whileTrue(new FeederIdle());  
+        
+        //Intake
+        driver.getDPadDown()
+            .whileTrue(new IntakeSetIntake());
+        // driver.getDPadLeft()
+        //     .whileTrue(new In)
+        
+        //Shooter
         driver.getRightButton()
             .whileTrue(new ShooterFerry());
     }
